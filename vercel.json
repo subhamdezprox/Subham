@@ -1,0 +1,13 @@
+{
+  "routes": [
+    { "handle": "filesystem" },
+    { "src": "^/$", "dest": "/index.html" },
+    { "src": "^/about/?$", "dest": "/about/index.html" },
+    { "src": "^/services/?$", "dest": "/services/index.html" },
+    { "src": "^/projects/?$", "dest": "/projects/index.html" },
+    { "src": "^/document/?$", "dest": "/document/index.html" },
+    { "src": "^/contact/?$", "dest": "/contact/index.html" },
+    { "src": "^/careers/?$", "dest": "/careers/index.html" },
+    { "src": "/(.*)", "status": 404, "dest": "/404.html" }
+  ]
+}

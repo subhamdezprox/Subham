@@ -1,82 +1,101 @@
 import { useEffect } from 'react';
+import seoData from '../seo/seoData.json';
 
-const BASE_URL = 'https://www.subhamconsulting.com';
-const DEFAULT_OG_IMAGE = `${BASE_URL}/Subam Logo.png`;
+const BASE_URL = seoData.baseUrl;
+const DEFAULT_OG_IMAGE = seoData.defaultOgImage;
+const SCRIPT_ID = '__page-structured-data__';
+
+type PageMeta = { title: string; description: string };
+const PAGES = seoData.pages as Record<string, PageMeta>;
 
 interface PageSEOProps {
-  title: string;
-  description: string;
+  /** Route path, e.g. "/about". Title/description default to seoData.json for this path. */
   path: string;
+  title?: string;
+  description?: string;
   ogTitle?: string;
   ogDescription?: string;
   ogImage?: string;
+  /** 404 / non-indexable views: emits robots noindex and no canonical. */
+  noindex?: boolean;
   structuredData?: object | object[];
 }
 
+const setMeta = (attr: 'name' | 'property', key: string, value: string) => {
+  let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', value);
+};
+
+const setCanonical = (href: string | null) => {
+  let el = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (href === null) {
+    el?.remove();
+    return;
+  }
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('rel', 'canonical');
+    document.head.appendChild(el);
+  }
+  el.setAttribute('href', href);
+};
+
 export default function PageSEO({
-  title,
-  description,
   path,
+  title = PAGES[path]?.title ?? seoData.siteName,
+  description = PAGES[path]?.description ?? '',
   ogTitle,
   ogDescription,
   ogImage = DEFAULT_OG_IMAGE,
+  noindex = false,
   structuredData,
 }: PageSEOProps) {
-  const canonicalUrl = `${BASE_URL}${path}`;
+  const canonicalUrl = `${BASE_URL}${path === '/' ? '/' : path}`;
   const resolvedOgTitle = ogTitle ?? title;
   const resolvedOgDesc = ogDescription ?? description;
+  const structuredDataJson = structuredData
+    ? JSON.stringify(Array.isArray(structuredData) && structuredData.length === 1 ? structuredData[0] : structuredData)
+    : '';
 
   useEffect(() => {
     document.title = title;
 
-    const setMeta = (selector: string, value: string, attr = 'content') => {
-      let el = document.querySelector<HTMLMetaElement>(selector);
-      if (!el) {
-        el = document.createElement('meta');
-        const [attrName, attrValue] = selector.replace(/\[|\]/g, '').split('=').map(s => s.replace(/"/g, '').trim());
-        el.setAttribute(attrName, attrValue);
-        document.head.appendChild(el);
-      }
-      el.setAttribute(attr, value);
-    };
+    setMeta('name', 'title', title);
+    setMeta('name', 'description', description);
+    setMeta('name', 'robots', noindex ? 'noindex, follow' : 'index, follow');
+    setCanonical(noindex ? null : canonicalUrl);
 
-    const setLink = (rel: string, href: string) => {
-      let el = document.querySelector<HTMLLinkElement>(`link[rel="${rel}"]`);
-      if (!el) {
-        el = document.createElement('link');
-        el.setAttribute('rel', rel);
-        document.head.appendChild(el);
-      }
-      el.setAttribute('href', href);
-    };
+    setMeta('property', 'og:type', 'website');
+    setMeta('property', 'og:site_name', seoData.siteName);
+    setMeta('property', 'og:title', resolvedOgTitle);
+    setMeta('property', 'og:description', resolvedOgDesc);
+    // A noindex view (404) has no canonical URL of its own, so share the URL actually requested.
+    const shareUrl = noindex ? window.location.href : canonicalUrl;
+    setMeta('property', 'og:url', shareUrl);
+    setMeta('property', 'og:image', ogImage);
+    setMeta('property', 'og:image:alt', seoData.defaultOgImageAlt);
 
-    setMeta('meta[name="description"]', description);
-    setMeta('meta[name="title"]', title);
-    setLink('canonical', canonicalUrl);
+    setMeta('name', 'twitter:card', 'summary_large_image');
+    setMeta('name', 'twitter:title', resolvedOgTitle);
+    setMeta('name', 'twitter:description', resolvedOgDesc);
+    setMeta('name', 'twitter:url', shareUrl);
+    setMeta('name', 'twitter:image', ogImage);
 
-    setMeta('meta[property="og:title"]', resolvedOgTitle);
-    setMeta('meta[property="og:description"]', resolvedOgDesc);
-    setMeta('meta[property="og:url"]', canonicalUrl);
-    setMeta('meta[property="og:image"]', ogImage);
-
-    setMeta('meta[name="twitter:title"]', resolvedOgTitle);
-    setMeta('meta[name="twitter:description"]', resolvedOgDesc);
-    setMeta('meta[name="twitter:url"]', canonicalUrl);
-    setMeta('meta[name="twitter:image"]', ogImage);
-
-    const SCRIPT_ID = '__page-structured-data__';
-    let existingScript = document.getElementById(SCRIPT_ID);
-    if (existingScript) existingScript.remove();
-
-    if (structuredData) {
+    // Replaces the build-time (prerendered) script of the same id, so the page never carries two copies.
+    document.getElementById(SCRIPT_ID)?.remove();
+    if (structuredDataJson) {
       const script = document.createElement('script');
       script.type = 'application/ld+json';
       script.id = SCRIPT_ID;
-      const dataArray = Array.isArray(structuredData) ? structuredData : [structuredData];
-      script.textContent = JSON.stringify(dataArray.length === 1 ? dataArray[0] : dataArray);
+      script.textContent = structuredDataJson;
       document.head.appendChild(script);
     }
-  }, [title, description, canonicalUrl, resolvedOgTitle, resolvedOgDesc, ogImage, structuredData]);
+  }, [title, description, canonicalUrl, resolvedOgTitle, resolvedOgDesc, ogImage, noindex, structuredDataJson]);
 
   return null;
 }

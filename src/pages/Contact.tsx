@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { submitToWeb3Forms, validateEmail } from '../utils/web3forms';
 import PageSEO from '../components/PageSEO';
+import seoData from '../seo/seoData.json';
 
 import contactHero       from '../assests/contact/subham-contact-studio-interior-hero.png';
 import instagramImg      from '../assests/contact/subham-contact-instagram-social-media.png';
@@ -192,28 +193,9 @@ export default function Contact() {
     "@context": "https://schema.org",
     "@type": "ContactPage",
     "url": "https://www.subhamconsulting.com/contact",
-    "name": "Contact Subham Consulting | Sustainable Construction Chennai",
+    "name": seoData.pages["/contact"].title,
     "description": "Contact Subham Consulting at Ashok Nagar, Chennai. Call +91 84385 30234, email Consultingsubham@gmail.com, or visit Mon–Fri 10AM–4PM.",
-    "mainEntity": {
-      "@type": "LocalBusiness",
-      "name": "Subham Consulting & Construction",
-      "telephone": "+918438530234",
-      "email": "Consultingsubham@gmail.com",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "No:3 Sri Griha House, 8th Avenue",
-        "addressLocality": "Ashok Nagar",
-        "addressRegion": "Chennai",
-        "postalCode": "600083",
-        "addressCountry": "IN"
-      },
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
-        "opens": "10:00",
-        "closes": "16:00"
-      }
-    },
+    "mainEntity": { "@id": seoData.entities.organizationId },
     "breadcrumb": {
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -225,12 +207,7 @@ export default function Contact() {
 
   return (
     <div className="bg-brand-bg text-brand-dark font-sans">
-      <PageSEO
-        title="Contact Subham Consulting | Sustainable Architecture Chennai | Rammed Earth Builders"
-        description="Contact Subham Consulting, Chennai. Serving Bangalore & Coimbatore. CEO Sanchana Subbarayan. Phone +91 84385 30234, Mon–Fri 10AM–4PM."
-        path="/contact"
-        structuredData={contactSchema}
-      />
+      <PageSEO path="/contact" structuredData={contactSchema} />
       {/* HERO */}
       <header className="relative w-full h-screen overflow-hidden">
         <img

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import PageSEO from "../components/PageSEO";
+import seoData from "../seo/seoData.json";
 
 // About page images — all unique, not shared with Home or Services
 import aboutHero from "../assests/images/subham-about-hero-sustainable-architecture.png";
@@ -293,9 +294,13 @@ export default function About() {
     {
       "@context": "https://schema.org",
       "@type": "AboutPage",
+      "@id": "https://www.subhamconsulting.com/about#webpage",
       "url": "https://www.subhamconsulting.com/about",
-      "name": "About Subham Consulting | Sanchana Subbarayan | Sustainable Architecture Founders Chennai",
-      "description": "Founded by Civil Engineer Sanchana Subbarayan, Subham Consulting is a sustainable architecture firm specialising in rammed earth construction, passive cooling design, eco-friendly homes, and green buildings in Chennai, Bangalore, Coimbatore, Tamil Nadu & South India.",
+      "name": seoData.pages["/about"].title,
+      "description": seoData.pages["/about"].description,
+      "isPartOf": { "@id": seoData.entities.websiteId },
+      "about": { "@id": seoData.entities.organizationId },
+      "mainEntity": { "@id": seoData.entities.founderId },
       "breadcrumb": {
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -304,60 +309,12 @@ export default function About() {
         ]
       }
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "@id": "https://www.subhamconsulting.com/about#founder",
-      "name": "Sanchana Subbarayan",
-      "alternateName": ["Sanchana Subarayan", "Ms. Sanchana Subbarayan", "Sanchana Subbarayan CEO", "Sanchana Subbarayan Founder"],
-      "jobTitle": "CEO & Founder, Civil Engineer",
-      "url": "https://www.subhamconsulting.com/about",
-      "image": "https://www.subhamconsulting.com/Subam-founder.png",
-      "description": "Sanchana Subbarayan is a Civil Engineer and Founder of Subham Consulting & Construction, specialising in sustainable architecture, rammed earth construction, and eco-friendly homes. She leads sustainable construction projects across Chennai, Tamil Nadu, Delhi, and South India.",
-      "worksFor": {
-        "@type": "Organization",
-        "@id": "https://www.subhamconsulting.com/#organization",
-        "name": "Subham Consulting & Construction",
-        "url": "https://www.subhamconsulting.com/"
-      },
-      "knowsAbout": [
-        "Sustainable Construction",
-        "Rammed Earth Building",
-        "Passive Cooling Design",
-        "Eco-Friendly Architecture",
-        "Civil Engineering",
-        "Green Building",
-        "Natural Materials",
-        "Vernacular Architecture"
-      ],
-      "award": [
-        {
-          "@type": "Award",
-          "name": "Excellence Engineer Award 2024",
-          "description": "சீர்மிகு பொறியாளர் விருது - Recognizing engineering excellence in sustainable construction",
-          "awardDate": "2024"
-        },
-        {
-          "@type": "Award",
-          "name": "Professional Achievement Award",
-          "description": "Recognizing Engineering Excellence in Sustainable Construction",
-          "awardDate": "2024"
-        }
-      ],
-      "sameAs": [
-        "https://www.linkedin.com/in/subhamconsulting/"
-      ]
-    }
+    { "@context": "https://schema.org", ...seoData.entities.founder },
   ];
 
   return (
     <div className="bg-brand-bg text-brand-dark font-sans">
-      <PageSEO
-        title="About Subham Consulting | Sanchana Subbarayan | Sustainable Architecture Founders Chennai"
-        description="Sanchana Subbarayan – CEO, Founder & Civil Engineer. Sustainable architects in Chennai, Bangalore & Coimbatore. Rammed earth, vernacular design & eco-friendly homes."
-        path="/about"
-        structuredData={aboutSchema}
-      />
+      <PageSEO path="/about" structuredData={aboutSchema} />
       <header className="relative w-full h-screen overflow-hidden">
         <img
           src={aboutHero}

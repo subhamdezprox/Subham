@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import PageSEO from "../components/PageSEO";
+import seoData from "../seo/seoData.json";
 
 // Document page images
 import heroSlide1 from "../assests/documentation/traditional-mud-plaster-craftsmanship.jpg";
@@ -97,8 +98,8 @@ export default function Document() {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "url": "https://www.subhamconsulting.com/document",
-    "name": "Sustainable Construction Journey | Subham Consulting",
-    "description": "Explore our sustainable construction journey across Tirunelveli, Delhi, and Uttarakhand, documenting traditional wisdom and modern sustainable practices.",
+    "name": seoData.pages["/document"].title,
+    "description": seoData.pages["/document"].description,
     "breadcrumb": {
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -110,12 +111,7 @@ export default function Document() {
 
   return (
     <>
-      <PageSEO
-        title="Sustainable Construction Documentation | Subham Consulting Journey | Sanchana Subbarayan"
-        description="Subham Consulting documentation: sustainable construction & vernacular design in Tirunelveli, Delhi, Uttarakhand & South India. CEO Sanchana Subbarayan."
-        path="/document"
-        structuredData={documentSchema}
-      />
+      <PageSEO path="/document" structuredData={documentSchema} />
       {/* ─── HERO ─────────────────────────────────────────────────────────── */}
       <header className="relative w-full h-screen overflow-hidden">
         {SLIDES.map((src, i) => (

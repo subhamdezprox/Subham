@@ -2,9 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/Subam Logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#B79454" />
+
+    <!-- Icons -->
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
 
     <!-- Preconnect: Google Fonts (critical render path) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,272 +19,130 @@
     <link rel="dns-prefetch" href="https://api.web3forms.com" />
     <link rel="dns-prefetch" href="https://maps.google.com" />
 
-    <!-- Primary Meta Tags -->
-    <title>Subham Consulting | Sustainable Construction Chennai | Eco-Friendly Builders</title>
-    <meta name="title" content="Subham Consulting | Sustainable Construction Chennai | Eco-Friendly Builders" />
-    <meta name="description" content="Subham Consulting builds eco-friendly homes & green buildings in Chennai using rammed earth, clay & natural materials. Sustainable construction experts in Tamil Nadu." />
-    <meta name="keywords" content="sustainable construction Chennai, sustainable builders Chennai, eco-friendly construction Chennai, green building consultants Chennai, sustainable architecture Chennai, passive cooling homes Chennai, sustainable home design Chennai, natural building materials Chennai, rammed earth construction, green construction company Chennai, Subham Consulting" />
-    <meta name="author" content="Subham Consulting & Construction" />
+    <!--
+      Per-route head values (title, description, canonical, Open Graph, Twitter) below are the
+      homepage defaults. `npm run build` runs scripts/prerender.js, which writes a distinct
+      HTML file for every route from src/seo/seoData.json. Edit page metadata there, not here.
+    -->
+    <title>Sustainable Construction in Chennai | Subham Consulting</title>
+    <meta name="title" content="Sustainable Construction in Chennai | Subham Consulting" />
+    <meta name="description" content="Eco-friendly homes, rammed earth walls and passive cooling design in Chennai. Subham Consulting &amp; Construction, founded by Sanchana Subbarayan." />
+    <meta name="author" content="Subham Consulting &amp; Construction" />
     <meta name="robots" content="index, follow" />
     <meta name="google-site-verification" content="eXI3iL9UucVVjFdLEdiUr4GD6D0DLS4KNj7an3zO-1c" />
     <link rel="canonical" href="https://www.subhamconsulting.com/" />
 
-    <!-- Open Graph / Facebook -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Subham Consulting &amp; Construction" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:url" content="https://www.subhamconsulting.com/" />
-    <meta property="og:title" content="Subham Consulting | Sustainable Construction Experts in Chennai" />
-    <meta property="og:description" content="Eco-friendly homes, passive cooling design & green buildings in Chennai. Rammed earth, clay & stone construction by Subham Consulting." />
-    <meta property="og:image" content="https://www.subhamconsulting.com/Subam Logo.png" />
+    <meta property="og:title" content="Sustainable Construction in Chennai | Subham Consulting" />
+    <meta property="og:description" content="Eco-friendly homes, rammed earth walls and passive cooling design in Chennai. Subham Consulting &amp; Construction, founded by Sanchana Subbarayan." />
+    <meta property="og:image" content="https://www.subhamconsulting.com/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Subham Consulting – Sustainable Construction Chennai" />
-    <meta property="og:site_name" content="Subham Consulting & Construction" />
-    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image:alt" content="Subham Consulting &amp; Construction logo" />
 
-    <!-- Twitter Card -->
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://www.subhamconsulting.com/" />
-    <meta name="twitter:title" content="Subham Consulting | Sustainable Construction Chennai" />
-    <meta name="twitter:description" content="Eco-friendly homes & green buildings in Chennai using rammed earth, clay & natural materials. Sustainable construction by Subham Consulting." />
-    <meta name="twitter:image" content="https://www.subhamconsulting.com/Subam Logo.png" />
+    <meta name="twitter:title" content="Sustainable Construction in Chennai | Subham Consulting" />
+    <meta name="twitter:description" content="Eco-friendly homes, rammed earth walls and passive cooling design in Chennai. Subham Consulting &amp; Construction, founded by Sanchana Subbarayan." />
+    <meta name="twitter:image" content="https://www.subhamconsulting.com/og-image.jpg" />
 
-    <!-- Geo / Local SEO -->
-    <meta name="geo.region" content="IN-TN" />
-    <meta name="geo.placename" content="Chennai" />
-    <meta name="geo.position" content="13.0827;80.2707" />
-    <meta name="ICBM" content="13.0827, 80.2707" />
-
-    <!-- Apple Touch Icon -->
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/Subam Logo.png" />
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-
-    <!-- Structured Data: LocalBusiness + ConstructionCompany -->
+    <!--
+      Structured data (site-wide): Organization + WebSite, linked by stable @id values.
+      The founder (Person) entity lives on /about (https://www.subhamconsulting.com/about#founder)
+      and is referenced from here via `founder`. Only facts visible on the website are used.
+    -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": ["LocalBusiness", "ConstructionCompany"],
-      "@id": "https://www.subhamconsulting.com/#organization",
-      "name": "Subham Consulting & Construction",
-      "alternateName": ["Subham Consulting", "Subham Construction", "Subham Construction Chennai", "Subham Consulting Chennai", "Subham Consulting Tamil Nadu"],
-      "description": "Sustainable Construction & Eco-Friendly Architecture firm specialising in rammed earth construction, passive cooling design, green buildings, and natural material homes in Chennai, Tamil Nadu & South India. Founded by Civil Engineer Sanchana Subbarayan.",
-      "url": "https://www.subhamconsulting.com/",
-      "telephone": "+91-84385-30234",
-      "email": "Consultingsubham@gmail.com",
-      "foundingDate": "2020",
-      "founder": {
-        "@type": "Person",
-        "@id": "https://www.subhamconsulting.com/about#founder",
-        "name": "Sanchana Subbarayan",
-        "jobTitle": "Founder & Civil Engineer",
-        "url": "https://www.subhamconsulting.com/about"
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "No:3 Sri Griha House, 8th Avenue",
-        "addressLocality": "Ashok Nagar",
-        "addressRegion": "Chennai",
-        "postalCode": "600083",
-        "addressCountry": "IN"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 13.0336,
-        "longitude": 80.2172
-      },
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
-        "opens": "10:00",
-        "closes": "16:00"
-      },
-      "sameAs": [
-        "https://www.linkedin.com/in/subhamconsulting/",
-        "https://www.instagram.com/subhamconsulting/"
-      ],
-      "serviceArea": {
-        "@type": "GeoCircle",
-        "geoMidpoint": {
-          "@type": "GeoCoordinates",
-          "latitude": 13.0827,
-          "longitude": 80.2707
-        },
-        "geoRadius": "100000"
-      },
-      "areaServed": [
-        { "@type": "City", "name": "Chennai", "containedInPlace": { "@type": "State", "name": "Tamil Nadu" } },
-        { "@type": "City", "name": "Delhi" },
-        { "@type": "City", "name": "Bangalore" },
-        { "@type": "City", "name": "Uttarakhand" },
-        { "@type": "City", "name": "Coimbatore" }
-      ],
-      "knowsAbout": [
-        "Sustainable Architecture",
-        "Rammed Earth Construction",
-        "Passive Cooling Design",
-        "Eco-Friendly Homes",
-        "Green Building",
-        "Natural Building Materials",
-        "Vernacular Architecture",
-        "Sustainable Construction Tamil Nadu"
-      ],
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Sustainable Construction Services",
-        "itemListElement": [
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Eco-Friendly Home Construction Chennai" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Passive Cooling Design" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Green Building Consultation" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Natural Material Construction" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sustainable Architecture Chennai" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Rammed Earth Construction" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Farmhouse Development" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Institutional Building Design" } }
-        ]
-      },
-      "priceRange": "₹₹₹",
-      "image": {
-        "@type": "ImageObject",
-        "url": "https://www.subhamconsulting.com/Subam Logo.png",
-        "width": 600,
-        "height": 600
-      }
-    }
-    </script>
-
-    <!-- Structured Data: Founder Person Entity -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "@id": "https://www.subhamconsulting.com/about#founder",
-      "name": "Sanchana Subbarayan",
-      "alternateName": ["Sanchana Subarayan", "Sanchana S.", "Ms. Sanchana Subbarayan"],
-      "jobTitle": "Founder & Civil Engineer",
-      "url": "https://www.subhamconsulting.com/about",
-      "image": "https://www.subhamconsulting.com/Subam-founder.png",
-      "description": "Sanchana Subbarayan is a Civil Engineer and Founder of Subham Consulting & Construction. She specialises in sustainable architecture, rammed earth construction, eco-friendly homes, and green building design in Chennai, Tamil Nadu, and South India. Her vision is to revive traditional building wisdom with modern sustainable engineering practices.",
-      "worksFor": {
-        "@type": "Organization",
-        "@id": "https://www.subhamconsulting.com/#organization",
-        "name": "Subham Consulting & Construction",
-        "url": "https://www.subhamconsulting.com/"
-      },
-      "knowsAbout": [
-        "Sustainable Construction",
-        "Rammed Earth Building",
-        "Passive Cooling Design",
-        "Eco-Friendly Architecture",
-        "Civil Engineering",
-        "Green Building",
-        "Natural Materials",
-        "Vernacular Architecture"
-      ],
-      "sameAs": [
-        "https://www.linkedin.com/in/subhamconsulting/"
-      ]
-    }
-    </script>
-
-    <!-- Structured Data: FAQPage -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
+      "@graph": [
         {
-          "@type": "Question",
-          "name": "What is sustainable construction?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sustainable construction uses natural, low-carbon materials like rammed earth, clay, stone, and lime to build homes that are energy-efficient, thermally comfortable, and environmentally responsible. Subham Consulting specialises in sustainable construction in Chennai and across Tamil Nadu."
-          }
+          "@type": ["LocalBusiness", "GeneralContractor"],
+          "@id": "https://www.subhamconsulting.com/#organization",
+          "name": "Subham Consulting & Construction",
+          "alternateName": "Subham Consulting",
+          "url": "https://www.subhamconsulting.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.subhamconsulting.com/subham-logo.png",
+            "width": 1232,
+            "height": 867
+          },
+          "image": "https://www.subhamconsulting.com/subham-logo.png",
+          "description": "Sustainable construction and architecture consultancy in Chennai, building with rammed earth, clay and other natural materials and reviving traditional building wisdom through modern engineering.",
+          "telephone": "+91 84385 30234",
+          "email": "Consultingsubham@gmail.com",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "No:3 Sri Griha House, 8th Avenue, Ashok Nagar",
+            "addressLocality": "Chennai",
+            "addressRegion": "Tamil Nadu",
+            "postalCode": "600083",
+            "addressCountry": "IN"
+          },
+          "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "10:00",
+            "closes": "16:00"
+          },
+          "founder": {
+            "@type": "Person",
+            "@id": "https://www.subhamconsulting.com/about#founder",
+            "name": "Sanchana Subbarayan",
+            "url": "https://www.subhamconsulting.com/about"
+          },
+          "areaServed": [
+            { "@type": "City", "name": "Chennai" },
+            { "@type": "AdministrativeArea", "name": "Tamil Nadu" },
+            { "@type": "AdministrativeArea", "name": "Delhi" },
+            { "@type": "AdministrativeArea", "name": "Uttarakhand" }
+          ],
+          "knowsAbout": [
+            "Sustainable Construction",
+            "Rammed Earth Construction",
+            "Passive Cooling Design",
+            "Green Building",
+            "Natural Building Materials",
+            "Vernacular Architecture"
+          ],
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Sustainable Construction Services",
+            "itemListElement": [
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sustainable Construction" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Farmhouse Development" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Institutional & School Projects" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Consulting Services" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Workshops & Knowledge" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Real Estate & Site Development" } }
+            ]
+          },
+          "sameAs": [
+            "https://www.linkedin.com/in/subhamconsulting/",
+            "https://www.instagram.com/subhamconsulting/"
+          ]
         },
         {
-          "@type": "Question",
-          "name": "What is passive cooling in home design?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Passive cooling is a design approach that keeps homes naturally cool without air conditioning by using strategic orientation, cross-ventilation, thermal mass, shading, and natural materials. It is especially effective in tropical climates like Chennai and South India."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is rammed earth construction?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Rammed earth construction is an ancient technique that compresses natural earth, clay, sand, and gravel into solid, durable walls. It is energy-efficient, carbon-neutral, and provides excellent thermal performance. Subham Consulting builds rammed earth homes in Chennai and Tamil Nadu."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does Subham Consulting build green homes in Chennai?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Subham Consulting is a sustainable construction and architecture consultancy based in Chennai, Tamil Nadu. We design and build eco-friendly homes, passive cooling residences, rammed earth structures, and green buildings using natural materials including clay, stone, and lime."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How much does sustainable home construction cost in Chennai?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The cost of sustainable construction in Chennai varies by project size, materials, and design complexity. Natural material homes using rammed earth or clay can be cost-competitive with conventional construction over the long term due to lower energy and maintenance costs. Contact Subham Consulting for a project consultation."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What areas does Subham Consulting serve?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Subham Consulting serves sustainable architects and home builders across Chennai, Bangalore, Coimbatore, Tamil Nadu, and South India. We offer sustainable architecture, green building consultancy, passive cooling design, and construction consultancy services throughout these regions."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What are the benefits of rammed earth homes?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Rammed earth homes offer multiple benefits: excellent thermal mass for temperature regulation, superior air quality, carbon-neutral construction, durability for 150+ years, natural humidity control, and aesthetic beauty. These sustainable homes reduce energy costs significantly while providing healthy, breathable living environments."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How to build a sustainable home in India?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Building a sustainable home in India involves: selecting climate-responsive design, using natural materials like rammed earth and clay, incorporating passive cooling, optimizing orientation, using renewable energy, and planning water harvesting. Subham Consulting provides end-to-end sustainable home design and construction services for projects across India."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is vernacular house design?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Vernacular house design uses traditional building techniques and local materials adapted to regional climate and culture. These designs are naturally sustainable, energy-efficient, and built for longevity. Subham Consulting revives vernacular house design principles in modern sustainable construction projects."
-          }
+          "@type": "WebSite",
+          "@id": "https://www.subhamconsulting.com/#website",
+          "url": "https://www.subhamconsulting.com/",
+          "name": "Subham Consulting & Construction",
+          "inLanguage": "en-IN",
+          "publisher": { "@id": "https://www.subhamconsulting.com/#organization" }
         }
       ]
-    }
-    </script>
-
-    <!-- Structured Data: WebSite -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Subham Consulting",
-      "url": "https://www.subhamconsulting.com/",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://www.subhamconsulting.com/?q={search_term_string}",
-        "query-input": "required name=search_term_string"
-      }
     }
     </script>
   </head>
   <body>
     <noscript>
-      <p>Subham Consulting &amp; Construction — Sustainable Construction Experts in Chennai, Tamil Nadu. We build eco-friendly homes and green buildings using rammed earth, clay, and natural materials. Enable JavaScript to view the full site, or <a href="mailto:Consultingsubham@gmail.com">contact us directly</a>.</p>
+      <p>Subham Consulting &amp; Construction — sustainable construction in Chennai, Tamil Nadu, founded by civil engineer Sanchana Subbarayan. We build eco-friendly homes and green buildings using rammed earth, clay, and natural materials. Enable JavaScript to view the full site, or <a href="mailto:Consultingsubham@gmail.com">contact us directly</a>.</p>
     </noscript>
     <div id="root"></div>
   </body>

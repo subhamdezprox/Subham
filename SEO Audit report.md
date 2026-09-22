@@ -1521,3 +1521,8 @@ All changes maintain **100% visual/UX parity** - no design alterations. The impr
 **Your website is now optimized for better search visibility without compromising its elegant design!**
 
 Made changes.
+
+
+SEO Categories like Civil, founder or director
+
+Sustainable engineer / Founder & MD / Structural engineer / Civil Engineer / Chennai, CBE, Bangalore, Namakkal, Varkala, Mumbai & Delhi

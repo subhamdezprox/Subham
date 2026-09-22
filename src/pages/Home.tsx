@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import PageSEO from "../components/PageSEO";
+import seoData from "../seo/seoData.json";
 import awards1 from "../assests/awards/awards1.jpeg";
 import awards2 from "../assests/awards/awards2.jpeg";
 
@@ -133,11 +134,10 @@ export default function Home() {
     "@type": "WebPage",
     "@id": "https://www.subhamconsulting.com/#webpage",
     "url": "https://www.subhamconsulting.com/",
-    "name": "Subham Consulting | Sustainable Construction Chennai | Sanchana Subbarayan",
-    "description": "Subham Consulting: Sustainable construction & eco-friendly architecture by Sanchana Subbarayan. Rammed earth homes, passive cooling design & green buildings in Chennai & Tamil Nadu.",
-    "isPartOf": { "@id": "https://www.subhamconsulting.com/#website" },
-    "about": { "@id": "https://www.subhamconsulting.com/#organization" },
-    "mentions": { "@id": "https://www.subhamconsulting.com/about#founder" },
+    "name": seoData.pages["/"].title,
+    "description": seoData.pages["/"].description,
+    "isPartOf": { "@id": seoData.entities.websiteId },
+    "about": { "@id": seoData.entities.organizationId },
     "breadcrumb": {
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -148,12 +148,7 @@ export default function Home() {
 
   return (
     <>
-      <PageSEO
-        title="Subham Consulting | Sustainable Construction & Eco-Friendly Homes | Chennai"
-        description="Subham Consulting specialises in sustainable construction, rammed earth homes & passive cooling design. Founded by Sanchana Subbarayan. Eco-friendly architecture in Chennai, Tamil Nadu & South India."
-        path="/"
-        structuredData={homeSchema}
-      />
+      <PageSEO path="/" structuredData={homeSchema} />
 
       {/* ─── HERO ─────────────────────────────────────────────────────────── */}
       <header

@@ -2,6 +2,7 @@
 import careersHero from '../assests/contact/subham-careers-team-working-hero.png';
 import { submitToWeb3Forms, validateEmail, validatePhone } from '../utils/web3forms';
 import PageSEO from '../components/PageSEO';
+import seoData from '../seo/seoData.json';
 
 function Reveal({ children, delay = 0, as: Tag = 'div' as any, style = {}, className = '', ...rest }: any) {
   const ref = useRef<any>(null);
@@ -136,13 +137,13 @@ export default function Careers() {
 
   const careersSchema = {
     "@context": "https://schema.org",
-    "@type": "EmployerAggregateRating",
-    "itemReviewed": {
-      "@type": "Organization",
-      "name": "Subham Consulting & Construction",
-      "url": "https://www.subhamconsulting.com/",
-      "sameAs": "https://www.linkedin.com/in/subhamconsulting/"
-    },
+    "@type": "WebPage",
+    "@id": "https://www.subhamconsulting.com/careers#webpage",
+    "url": "https://www.subhamconsulting.com/careers",
+    "name": seoData.pages["/careers"].title,
+    "description": seoData.pages["/careers"].description,
+    "isPartOf": { "@id": seoData.entities.websiteId },
+    "about": { "@id": seoData.entities.organizationId },
     "breadcrumb": {
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -170,7 +171,7 @@ export default function Careers() {
       "@type": "Organization",
       "name": "Subham Consulting & Construction",
       "sameAs": "https://www.subhamconsulting.com/",
-      "logo": "https://www.subhamconsulting.com/Subam Logo.png"
+      "logo": "https://www.subhamconsulting.com/subham-logo.png"
     },
     "datePosted": "2026-06-01",
     "validThrough": "2026-12-31"
@@ -178,12 +179,7 @@ export default function Careers() {
 
   return (
     <div className="bg-brand-bg text-brand-dark font-sans min-h-screen">
-      <PageSEO
-        title="Careers at Subham Consulting | Sustainable Architecture Jobs Chennai"
-        description="Careers at Subham Consulting: join Sanchana Subbarayan's team in Chennai, Bangalore & Coimbatore. Architects, engineers & site supervisors for sustainable construction."
-        path="/careers"
-        structuredData={[careersSchema, ...jobPostings]}
-      />
+      <PageSEO path="/careers" structuredData={[careersSchema, ...jobPostings]} />
       <header className="relative w-full h-[60vh] overflow-hidden">
         <img
           src={careersHero}

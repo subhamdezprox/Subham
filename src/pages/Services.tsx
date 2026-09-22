@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import PageSEO from "../components/PageSEO";
+import seoData from "../seo/seoData.json";
 
 // Services page images — all unique, not shared with Home or About
 import servicesHero       from "../assests/subham-services-construction-backdrop.png";
@@ -59,12 +60,12 @@ const additionalServices = [
     image: workshopKnowledge,
     alt: "Sustainable building workshop and knowledge program - eco-friendly construction awareness training",
   },
-  {
-    title: "Government Projects",
-    desc: "Execution and consulting for public sector projects with a focus on quality, sustainability, and structural reliability.",
-    image: governmentInfra,
-    alt: "Government infrastructure and public sector sustainable project - green building construction",
-  },
+  // {
+  //   title: "Government Projects",
+  //   desc: "Execution and consulting for public sector projects with a focus on quality, sustainability, and structural reliability.",
+  //   image: governmentInfra,
+  //   alt: "Government infrastructure and public sector sustainable project - green building construction",
+  // },
   {
     title: "Real Estate & Site Development",
     desc: "End-to-end solutions focused on creating well-planned, sustainable, and future-ready spaces from land planning to layout execution.",
@@ -167,11 +168,7 @@ export default function Services() {
     "@context": "https://schema.org",
     "@type": "Service",
     "serviceType": "Sustainable Construction & Architecture Consultancy",
-    "provider": {
-      "@type": "LocalBusiness",
-      "name": "Subham Consulting & Construction",
-      "url": "https://www.subhamconsulting.com/"
-    },
+    "provider": { "@id": seoData.entities.organizationId },
     "areaServed": { "@type": "State", "name": "Tamil Nadu" },
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
@@ -182,7 +179,7 @@ export default function Services() {
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Institutional & School Projects", "description": "Sustainable educational and institutional spaces in Chennai and across India." } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Construction Consulting Services", "description": "End-to-end project planning, material selection, and structural consulting." } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Workshops & Knowledge Programs", "description": "Awareness programs on sustainable living and alternative building practices." } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Government Projects", "description": "Public sector construction and consulting focused on sustainability." } },
+        // { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Government Projects", "description": "Public sector construction and consulting focused on sustainability." } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Real Estate & Site Development", "description": "End-to-end sustainable site development from land planning to layout execution." } }
       ]
     },
@@ -197,12 +194,7 @@ export default function Services() {
 
   return (
     <div className="bg-brand-bg text-brand-dark font-sans">
-      <PageSEO
-        title="Sustainable Construction Services | Subham Consulting Chennai | Rammed Earth Homes"
-        description="Sustainable construction, rammed earth homes & eco-friendly architecture in Chennai, Bangalore & Coimbatore. Turnkey project management by Subham Consulting."
-        path="/services"
-        structuredData={servicesSchema}
-      />
+      <PageSEO path="/services" structuredData={servicesSchema} />
       {/* ====== HERO ====== */}
       <header className="relative w-full h-screen overflow-hidden">
         <img

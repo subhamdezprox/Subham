@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import PageSEO from "../components/PageSEO";
+import seoData from "../seo/seoData.json";
 
 import clientProject1 from "../assests/images/subham-sustainable-residence-project-01.jpeg";
 import clientProject2 from "../assests/images/subham-sustainable-residence-project-02.jpeg";
@@ -209,8 +210,8 @@ export default function Projects() {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "url": "https://www.subhamconsulting.com/projects",
-    "name": "Projects | Sustainable Construction Portfolio | Subham Consulting Chennai",
-    "description": "Explore Subham Consulting's portfolio — sustainable villas, OHAA school campus, Delhi residence, and Uttarakhand eco-builds.",
+    "name": seoData.pages["/projects"].title,
+    "description": seoData.pages["/projects"].description,
     "hasPart": projectStories.map((p) => ({
       "@type": "CreativeWork",
       "name": p.title,
@@ -228,12 +229,7 @@ export default function Projects() {
 
   return (
     <div className="bg-brand-bg text-brand-dark font-sans overflow-hidden">
-      <PageSEO
-        title="Sustainable Construction Portfolio | Subham Consulting Projects | Rammed Earth Homes"
-        description="Subham Consulting portfolio: Bangalore & Coimbatore eco-homes, Delhi sustainable architecture, Uttarakhand projects, & Chennai vernacular designs by Sanchana Subbarayan."
-        path="/projects"
-        structuredData={projectsSchema}
-      />
+      <PageSEO path="/projects" structuredData={projectsSchema} />
       <header className="relative w-full h-screen overflow-hidden">
         <img
           src={heroImg}

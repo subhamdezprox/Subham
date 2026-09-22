@@ -1,0 +1,87 @@
+{
+  "baseUrl": "https://www.subhamconsulting.com",
+  "siteName": "Subham Consulting & Construction",
+  "defaultOgImage": "https://www.subhamconsulting.com/og-image.jpg",
+  "defaultOgImageAlt": "Subham Consulting & Construction logo",
+  "pages": {
+    "/": {
+      "title": "Sustainable Construction in Chennai | Subham Consulting",
+      "description": "Eco-friendly homes, rammed earth walls and passive cooling design in Chennai. Subham Consulting & Construction, founded by Sanchana Subbarayan.",
+      "breadcrumb": "Home"
+    },
+    "/about": {
+      "title": "Sanchana Subbarayan | Founder & Civil Engineer | Subham Consulting",
+      "description": "Sanchana Subbarayan is a civil engineering graduate and founder of Subham Consulting & Construction, a Chennai firm reviving traditional building wisdom.",
+      "breadcrumb": "About"
+    },
+    "/services": {
+      "title": "Sustainable Construction Services in Chennai | Subham",
+      "description": "Sustainable construction, farmhouse and school projects, consulting and workshops in Chennai. Rammed earth and natural-material building by Subham Consulting.",
+      "breadcrumb": "Services"
+    },
+    "/projects": {
+      "title": "Sustainable Construction Projects | Subham Consulting",
+      "description": "Explore Subham Consulting's projects: the OHAA green school campus in Namakkal, a Delhi residence and a mountain build in Uttarakhand, using natural materials.",
+      "breadcrumb": "Projects"
+    },
+    "/document": {
+      "title": "Sustainable Building Journeys Across India | Subham",
+      "description": "Subham Consulting's documented journeys: traditional craft in Tirunelveli, harsh-climate design in Delhi and building with nature in Uttarakhand.",
+      "breadcrumb": "Document"
+    },
+    "/contact": {
+      "title": "Contact Subham Consulting | Ashok Nagar, Chennai",
+      "description": "Plan a sustainable construction project in Chennai. Call +91 84385 30234 (Mon-Fri, 10AM-4PM) or send Subham Consulting your project brief.",
+      "breadcrumb": "Contact"
+    },
+    "/careers": {
+      "title": "Careers | Sustainable Architecture Jobs in Chennai | Subham",
+      "description": "Join Subham Consulting in Chennai. Open roles include Junior Architect, Civil Engineer and Site Supervisor for sustainable construction projects.",
+      "breadcrumb": "Careers"
+    }
+  },
+  "notFound": {
+    "title": "404 — Page Not Found | Subham Consulting",
+    "description": "The page you are looking for does not exist. Return to Subham Consulting's homepage to explore our sustainable construction services."
+  },
+  "entities": {
+    "organizationId": "https://www.subhamconsulting.com/#organization",
+    "websiteId": "https://www.subhamconsulting.com/#website",
+    "founderId": "https://www.subhamconsulting.com/about#founder",
+    "founder": {
+      "@type": "Person",
+      "@id": "https://www.subhamconsulting.com/about#founder",
+      "name": "Sanchana Subbarayan",
+      "honorificPrefix": "Ms.",
+      "jobTitle": "Founder & Civil Engineer",
+      "description": "Sanchana Subbarayan is a civil engineering graduate and the founder of Subham Consulting & Construction in Chennai. Her work combines traditional building wisdom with modern engineering to create sustainable, healthier living spaces.",
+      "url": "https://www.subhamconsulting.com/about",
+      "mainEntityOfPage": "https://www.subhamconsulting.com/about",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://www.subhamconsulting.com/sanchana-subbarayan-founder.jpg",
+        "width": 918,
+        "height": 815
+      },
+      "worksFor": {
+        "@type": "Organization",
+        "@id": "https://www.subhamconsulting.com/#organization",
+        "name": "Subham Consulting & Construction",
+        "url": "https://www.subhamconsulting.com/"
+      },
+      "knowsAbout": [
+        "Civil Engineering",
+        "Sustainable Construction",
+        "Rammed Earth Construction",
+        "Passive Cooling Design",
+        "Green Building",
+        "Natural Building Materials",
+        "Vernacular Architecture"
+      ],
+      "award": "Excellence Engineer Award 2024",
+      "sameAs": [
+        "https://www.linkedin.com/in/subhamconsulting/"
+      ]
+    }
+  }
+}

@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import PageSEO from '../components/PageSEO';
+import seoData from '../seo/seoData.json';
 
 export default function NotFound() {
   useEffect(() => {
@@ -9,11 +10,7 @@ export default function NotFound() {
 
   return (
     <>
-      <PageSEO
-        title="404 — Page Not Found | Subham Consulting"
-        description="The page you are looking for does not exist. Return to Subham Consulting's homepage to explore our sustainable construction services."
-        path="/404"
-      />
+      <PageSEO path="/404" title={seoData.notFound.title} description={seoData.notFound.description} noindex />
       <div className="bg-brand-bg text-brand-dark font-sans min-h-[80vh] flex flex-col items-center justify-center px-6 text-center">
         <span className="font-serif text-[120px] md:text-[180px] text-brand-earth/15 leading-none select-none">404</span>
         <h1 className="font-serif text-[32px] md:text-[48px] text-brand-earth -mt-8 mb-4 font-normal">Page Not Found</h1>
