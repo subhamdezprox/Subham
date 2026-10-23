@@ -18,8 +18,10 @@
     <!-- DNS prefetch: third-party services -->
     <link rel="dns-prefetch" href="https://api.web3forms.com" />
     <link rel="dns-prefetch" href="https://maps.google.com" />
+    <link rel="preconnect" href="https://connect.facebook.net" />
+    <link rel="dns-prefetch" href="https://connect.facebook.net" />
 
-    <!--
+    <!-- 
       Per-route head values (title, description, canonical, Open Graph, Twitter) below are the
       homepage defaults. `npm run build` runs scripts/prerender.js, which writes a distinct
       HTML file for every route from src/seo/seoData.json. Edit page metadata there, not here.
@@ -139,10 +141,32 @@
       ]
     }
     </script>
+
+    <!-- Meta (Facebook) Pixel Code -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window,document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '2342293343264919');
+      fbq('track', 'PageView');
+    </script>
+    <!-- End Meta (Facebook) Pixel Code -->
   </head>
   <body>
     <noscript>
       <p>Subham Consulting &amp; Construction — sustainable construction in Chennai, Tamil Nadu, founded by civil engineer Sanchana Subbarayan. We build eco-friendly homes and green buildings using rammed earth, clay, and natural materials. Enable JavaScript to view the full site, or <a href="mailto:Consultingsubham@gmail.com">contact us directly</a>.</p>
+    </noscript>
+    <!-- Meta Pixel noscript fallback -->
+    <noscript>
+      <img height="1" width="1" style="display:none"
+        src="https://www.facebook.com/tr?id=2342293343264919&ev=PageView&noscript=1"
+        alt=""
+      />
     </noscript>
     <div id="root"></div>
   </body>
