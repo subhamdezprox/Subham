@@ -1,5 +1,6 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import Layout from './components/Layout';
 import MetaPixel from './components/MetaPixel';
 import Home from './pages/Home';
@@ -15,6 +16,7 @@ function App() {
   return (
     <BrowserRouter>
       <MetaPixel />
+      <Analytics />
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
