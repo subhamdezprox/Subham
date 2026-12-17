@@ -685,7 +685,7 @@ export default function Home() {
         </div>
         <div className="bg-brand-parchment p-8 sm:p-12 md:p-16 lg:p-[64px_72px] flex flex-col justify-center order-1 md:order-2">
           {[
-            { l: "Visit", d: "No:3 Sri Griha House, 8th Avenue\nAshok Nagar, Chennai - 600083" },
+            // { l: "Visit", d: "No:3 Sri Griha House, 8th Avenue\nAshok Nagar, Chennai - 600083" },
             { l: "Write", d: "Consultingsubham@gmail.com\nCareers.consultingsubham@gmail.com" },
             { l: "Call", d: "+91 84385 30234 (WhatsApp)\nMon–Fri · 10:00 AM – 4:00 PM" },
           ].map((c) => (

@@ -25,7 +25,7 @@ function InstagramIcon({ className }: { className?: string }) {
 }
 
 const contacts = [
-  { label: 'Visit', detail: 'No:3 Sri Griha House, 8th Avenue\nAshok Nagar, Chennai - 600083' },
+  // { label: 'Visit', detail: 'No:3 Sri Griha House, 8th Avenue\nAshok Nagar, Chennai - 600083' },
   { label: 'Write', detail: 'Consultingsubham@gmail.com\nCareers.consultingsubham@gmail.com' },
   { label: 'Call', detail: '+91 84385 30234 (WhatsApp)\nMon–Fri · 10:00 AM – 4:00 PM' },
   {
@@ -423,8 +423,8 @@ export default function Contact() {
                   Subham Consulting<br />& Construction
                 </h3>
                 <p className="text-[13px] text-brand-text leading-[1.7] m-0">
-                  No:3 Sri Griha House, 8th Avenue<br />
-                  Ashok Nagar, Chennai — 600083<br />
+                  {/* No:3 Sri Griha House, 8th Avenue<br />
+                  Ashok Nagar, Chennai — 600083<br /> */}
                   Tamil Nadu, India
                 </p>
                 <div className="mt-4 pt-4 border-t border-brand-earth/12 flex flex-col gap-2">
